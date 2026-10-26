@@ -50,3 +50,9 @@
   color: var(--texto-suave);
   margin: 0.5rem 0 0;
 }
+
+.nota-deriva {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin: 0 0 1rem;
+}

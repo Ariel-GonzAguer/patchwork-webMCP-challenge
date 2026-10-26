@@ -8,12 +8,12 @@ export default function RegistroActividad() {
   return (
     <aside
       className="registro-actividad tarjeta"
-      aria-label="Garden activity log"
+      aria-label="Registro de actividad del huerto"
     >
-      <h2>Activity</h2>
+      <h2>Actividad</h2>
       {recientes.length === 0 ? (
         <p className="log-vacio">
-          No activity yet. Plant something or ask your agent to help.
+          Aún no hay actividad. Planta algo o pídele ayuda a tu agente.
         </p>
       ) : (
         <ul className="lista-log">
@@ -32,7 +32,7 @@ export default function RegistroActividad() {
                 {entrada.tool ? <em>{entrada.tool}:</em> : null}{' '}
                 {entrada.message}
                 {entrada.warningCount > 0
-                  ? ` (${entrada.warningCount} warnings)`
+                  ? ` (${entrada.warningCount} avisos)`
                   : ''}
               </div>
             </li>

@@ -21,8 +21,12 @@ describe('página Jardin', () => {
 
   it('renderiza las dos camas con celdas', () => {
     renderizar();
-    expect(screen.getByLabelText('Bed 1 grid')).toBeInTheDocument();
-    expect(screen.getByLabelText('Bed 2 grid')).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Cuadrícula de la cama 1'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Cuadrícula de la cama 2'),
+    ).toBeInTheDocument();
     const celdas = screen.getAllByRole('gridcell');
     expect(celdas).toHaveLength(48); // 2 camas x 4x6
   });
@@ -30,7 +34,7 @@ describe('página Jardin', () => {
   it('las celdas vacías tienen aria-label accesible', () => {
     renderizar();
     expect(screen.getAllByRole('gridcell')[0]).toHaveAccessibleName(
-      /Empty cell at column 1, row 1/,
+      /Celda vacía en columna 1, fila 1/,
     );
   });
 
@@ -38,7 +42,7 @@ describe('página Jardin', () => {
     const usuario = userEvent.setup();
     renderizar();
 
-    await usuario.selectOptions(screen.getByLabelText('Plant:'), 'carrot');
+    await usuario.selectOptions(screen.getByLabelText('Cultivo:'), 'carrot');
     await usuario.click(screen.getAllByRole('gridcell')[0]!);
 
     expect(screen.getAllByRole('gridcell')[0]).toHaveTextContent('🥕');
@@ -52,10 +56,10 @@ describe('página Jardin', () => {
 
     renderizar();
 
-    await usuario.selectOptions(screen.getByLabelText('Plant:'), 'potato');
+    await usuario.selectOptions(screen.getByLabelText('Cultivo:'), 'potato');
     await usuario.click(screen.getAllByRole('gridcell')[1]!);
 
-    expect(screen.getByRole('alert')).toHaveTextContent(/poor companions/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/malas compañeras/i);
   });
 
   it('click sobre celda ocupada la remueve', async () => {
@@ -72,8 +76,8 @@ describe('página Jardin', () => {
 
   it('el detalle del cultivo muestra información del seleccionado', () => {
     renderizar();
-    expect(screen.getByLabelText('Details for Tomato')).toHaveTextContent(
-      'Full sun',
+    expect(screen.getByLabelText('Detalles de Tomate')).toHaveTextContent(
+      'Sol pleno',
     );
   });
 
@@ -86,15 +90,15 @@ describe('página Jardin', () => {
         'agent',
         'design_bed',
         1,
-        'Placed basil',
+        'Se plantó basil',
       );
 
     renderizar();
-    expect(screen.getByLabelText('Garden activity log')).toHaveTextContent(
-      'design_bed',
-    );
-    expect(screen.getByLabelText('Garden activity log')).toHaveTextContent(
-      '1 warnings',
-    );
+    expect(
+      screen.getByLabelText('Registro de actividad del huerto'),
+    ).toHaveTextContent('design_bed');
+    expect(
+      screen.getByLabelText('Registro de actividad del huerto'),
+    ).toHaveTextContent('1 avisos');
   });
 });

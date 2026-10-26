@@ -338,3 +338,41 @@ export const CULTIVOS: readonly Cultivo[] = [
 export function buscarCultivo(id: string): Cultivo | undefined {
   return CULTIVOS.find((cultivo) => cultivo.id === id);
 }
+
+/**
+ * Nombres en español para la UI. Los tools WebMCP siguen exponiendo
+ * `name` en inglés: es el contrato con el modelo.
+ */
+export const NOMBRES_CULTIVO_ES: Record<string, string> = {
+  tomato: 'Tomate',
+  basil: 'Albahaca',
+  carrot: 'Zanahoria',
+  lettuce: 'Lechuga',
+  pepper: 'Pimiento',
+  cucumber: 'Pepino',
+  garlic: 'Ajo',
+  onion: 'Cebolla',
+  spinach: 'Espinaca',
+  zucchini: 'Calabacín',
+  bean: 'Frijol',
+  corn: 'Maíz',
+  strawberry: 'Fresa',
+  rosemary: 'Romero',
+  mint: 'Menta',
+  cilantro: 'Cilantro',
+  radish: 'Rábano',
+  chard: 'Acelga',
+  cabbage: 'Col',
+  potato: 'Papa',
+  sunflower: 'Girasol',
+  marigold: 'Caléndula',
+  nasturtium: 'Capuchina',
+  dill: 'Eneldo',
+  fennel: 'Hinojo',
+  pea: 'Guisante',
+  beet: 'Remolacha',
+};
+
+export function nombreCultivoEs(cultivo: Cultivo): string {
+  return NOMBRES_CULTIVO_ES[cultivo.id] ?? cultivo.name;
+}

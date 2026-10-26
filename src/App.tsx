@@ -5,6 +5,7 @@ import Diagnostico from './paginas/diagnostico';
 import Aprender from './paginas/aprender';
 import { useWebmcp } from './hooks/useWebmcp';
 import ScrollAlInicio from './componentes/scroll-al-inicio';
+import IndicadorAgente from './componentes/indicador-agente';
 
 export default function App() {
   useWebmcp();
@@ -12,6 +13,7 @@ export default function App() {
   return (
     <>
       <ScrollAlInicio />
+      <IndicadorAgente />
       <RouterProvider
         routes={[
           { path: '/', component: <Jardin /> },

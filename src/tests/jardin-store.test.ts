@@ -48,6 +48,9 @@ describe('store del jardín', () => {
         beds: [[], [{ crop_id: 'basil', x: 1, y: 1 }]],
         tasks: [],
         log: [],
+        agenteActivo: null,
+        fotoActual: null,
+        historial: [],
       };
 
       const migrado = migrarEstado(estadoV1, 1);
@@ -184,5 +187,85 @@ describe('store del jardín', () => {
     expect(log).toHaveLength(2);
     expect(log[0]?.message).toBe('a');
     expect(log[1]?.message).toBe('b');
+  });
+
+  it('guarda la foto en memoria pero nunca en localStorage', () => {
+    useJardinStore.getState().setFotoActual({
+      dataUrl: 'data:image/png;base64,AAA',
+      fileName: 'planta.png',
+      cropId: 'tomato',
+      timestamp: Date.now(),
+    });
+
+    expect(useJardinStore.getState().fotoActual?.fileName).toBe('planta.png');
+
+    const guardado = localStorage.getItem('patchwork-jardin-v1');
+    expect(guardado).not.toBeNull();
+    const parseado = JSON.parse(guardado ?? '{}') as Record<string, unknown>;
+    expect(parseado.fotoActual).toBeUndefined();
+    expect(parseado.agenteActivo).toBeUndefined();
+    expect(parseado.historial).toBeUndefined();
+  });
+
+  describe('historial y deshacer', () => {
+    it('registra colocaciones y retiradas en LIFO', () => {
+      const store = useJardinStore.getState();
+      store.colocar(0, { crop_id: 'tomato', x: 0, y: 0 }, 'human', null, 0, '');
+      store.retirar(0, 0, 0, 'human', null, 0, '');
+
+      const historial = useJardinStore.getState().historial;
+      expect(historial).toHaveLength(2);
+      expect(historial[0]?.tipo).toBe('colocar');
+      expect(historial[1]?.tipo).toBe('retirar');
+      expect(historial[1]?.colocacion.crop_id).toBe('tomato');
+    });
+
+    it('deshacerUltimo revierte la última colocación', () => {
+      useJardinStore
+        .getState()
+        .colocar(0, { crop_id: 'basil', x: 1, y: 1 }, 'agent', null, 0, '');
+
+      const revertido = useJardinStore.getState().deshacerUltimo();
+
+      expect(revertido?.tipo).toBe('colocar');
+      expect(useJardinStore.getState().beds[0]).toHaveLength(0);
+      expect(useJardinStore.getState().historial).toHaveLength(0);
+    });
+
+    it('deshacerUltimo devuelve una retirada', () => {
+      useJardinStore
+        .getState()
+        .colocar(0, { crop_id: 'carrot', x: 2, y: 2 }, 'human', null, 0, '');
+      useJardinStore.getState().retirar(0, 2, 2, 'human', null, 0, '');
+
+      const revertido = useJardinStore.getState().deshacerUltimo();
+
+      expect(revertido?.tipo).toBe('retirar');
+      expect(useJardinStore.getState().beds[0]).toContainEqual({
+        crop_id: 'carrot',
+        x: 2,
+        y: 2,
+      });
+    });
+
+    it('deshacerUltimo devuelve null sin historial', () => {
+      expect(useJardinStore.getState().deshacerUltimo()).toBeNull();
+    });
+
+    it('el historial se limita a 10 entradas', () => {
+      for (let i = 0; i < 14; i++) {
+        useJardinStore
+          .getState()
+          .colocar(
+            0,
+            { crop_id: 'radish', x: i % 4, y: Math.floor(i / 4) },
+            'human',
+            null,
+            0,
+            '',
+          );
+      }
+      expect(useJardinStore.getState().historial).toHaveLength(10);
+    });
   });
 });

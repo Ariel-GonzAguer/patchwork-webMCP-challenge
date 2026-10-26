@@ -1,5 +1,5 @@
 import { useJardinStore } from '../../store/jardin';
-import { buscarCultivo } from '../../datos/cultivos';
+import { buscarCultivo, nombreCultivoEs } from '../../datos/cultivos';
 import type { TipoTarea } from '../../tipos/dominio';
 import Marco from '../../componentes/marco';
 import './calendario.css';
@@ -13,11 +13,11 @@ const ICONOS_TAREA: Record<TipoTarea, string> = {
 };
 
 const ETIQUETAS_TAREA: Record<TipoTarea, string> = {
-  water: 'Water',
-  fertilize: 'Fertilize',
-  harvest: 'Harvest',
-  prune: 'Prune',
-  observe: 'Observe',
+  water: 'Regar',
+  fertilize: 'Abonar',
+  harvest: 'Cosechar',
+  prune: 'Podar',
+  observe: 'Observar',
 };
 
 function Calendario() {
@@ -32,22 +32,24 @@ function Calendario() {
 
   return (
     <Marco>
-      <h1>Calendar</h1>
+      <h1>Calendario</h1>
       <p className="subtitulo-calendario">
-        {gardenName} — {pendientes} task{pendientes === 1 ? '' : 's'} pending
+        {gardenName} — {pendientes} tarea{pendientes === 1 ? '' : 's'} pendiente
+        {pendientes === 1 ? '' : 's'}
       </p>
 
       {ordenadas.length === 0 ? (
         <p className="log-vacio">
-          No tasks yet. Plant something in the Garden and care tasks will appear
-          here.
+          Aún no hay tareas. Planta algo en el huerto y las tareas de cuidado
+          aparecerán aquí.
         </p>
       ) : (
-        <ul className="lista-tareas" aria-label="Garden tasks">
+        <ul className="lista-tareas" aria-label="Tareas del huerto">
           {ordenadas.map((tarea) => {
             const cultivo = tarea.cropId
               ? buscarCultivo(tarea.cropId)
               : undefined;
+            const nombreCultivo = cultivo ? nombreCultivoEs(cultivo) : '';
             return (
               <li
                 key={tarea.id}
@@ -58,17 +60,17 @@ function Calendario() {
                     type="checkbox"
                     checked={tarea.done}
                     onChange={() => completarTarea(tarea.id)}
-                    aria-label={`Mark ${ETIQUETAS_TAREA[tarea.type]} ${cultivo?.name ?? ''} as ${tarea.done ? 'pending' : 'done'}`}
+                    aria-label={`Marcar ${ETIQUETAS_TAREA[tarea.type].toLowerCase()} ${nombreCultivo} como ${tarea.done ? 'pendiente' : 'hecha'}`}
                   />
                   <span className="icono-tarea">
                     {ICONOS_TAREA[tarea.type]}
                   </span>
                   <span className="texto-tarea">
                     <strong>{ETIQUETAS_TAREA[tarea.type]}</strong>
-                    {cultivo ? ` ${cultivo.emoji} ${cultivo.name}` : ''}
+                    {cultivo ? ` ${cultivo.emoji} ${nombreCultivo}` : ''}
                     {tarea.note ? ` — ${tarea.note}` : ''}
                   </span>
-                  <span className="dia-tarea">Day {tarea.dueDay}</span>
+                  <span className="dia-tarea">Día {tarea.dueDay}</span>
                 </label>
               </li>
             );

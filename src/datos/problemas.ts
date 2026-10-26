@@ -8,9 +8,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'potato', 'pepper'],
     severity: 'high',
     actions: [
-      'Remove affected leaves immediately.',
-      'Apply copper fungicide.',
-      'Water at the base, keep foliage dry.',
+      'Elimina las hojas afectadas de inmediato.',
+      'Aplica fungicida de cobre.',
+      'Riega en la base, mantén el follaje seco.',
     ],
   },
   {
@@ -20,9 +20,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'potato'],
     severity: 'high',
     actions: [
-      'Remove and destroy infected plants (do not compost).',
-      'Improve air circulation.',
-      'Apply fungicide preventively on remaining plants.',
+      'Elimina y destruye las plantas infectadas (no las compostes).',
+      'Mejora la circulación de aire.',
+      'Aplica fungicida de forma preventiva en las plantas sanas.',
     ],
   },
   {
@@ -32,9 +32,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['zucchini', 'cucumber', 'mint', 'chard'],
     severity: 'medium',
     actions: [
-      'Thin plants to improve airflow.',
-      'Spray a mix of 1 part milk to 9 parts water weekly.',
-      'Avoid overhead watering.',
+      'Adelgaza las plantas para mejorar la ventilación.',
+      'Rocía una mezcla de 1 parte de leche y 9 de agua cada semana.',
+      'Evita el riego por encima del follaje.',
     ],
   },
   {
@@ -44,9 +44,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'pepper', 'zucchini'],
     severity: 'medium',
     actions: [
-      'Water consistently — uneven watering is the main cause.',
-      'Mulch to keep soil moisture stable.',
-      'It is a calcium uptake issue, not a disease: affected fruits should be removed.',
+      'Riega de forma constante: el riego irregular es la causa principal.',
+      'Acolcha el suelo para mantener la humedad estable.',
+      'Es un problema de absorción de calcio, no una enfermedad: se deben retirar los frutos afectados.',
     ],
   },
   {
@@ -56,9 +56,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: null,
     severity: 'medium',
     actions: [
-      'Spray with a strong jet of water.',
-      'Introduce ladybugs or lacewings.',
-      'Apply insecticidal soap to infested shoots.',
+      'Rocía con un chorro fuerte de agua.',
+      'Introduce mariquitas o crisopas.',
+      'Aplica jabón insecticida a los brotes infestados.',
     ],
   },
   {
@@ -68,9 +68,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'cucumber', 'zucchini', 'cabbage'],
     severity: 'medium',
     actions: [
-      'Use yellow sticky traps.',
-      'Spray insecticidal soap under the leaves.',
-      'Remove heavily infested leaves.',
+      'Usa trampas amarillas adhesivas.',
+      'Aplica jabón insecticida por el envés de las hojas.',
+      'Retira las hojas con infestación fuerte.',
     ],
   },
   {
@@ -80,9 +80,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'pepper', 'lettuce', 'cabbage', 'bean'],
     severity: 'medium',
     actions: [
-      'Place cardboard collars around seedling stems.',
-      'Check soil at dusk and remove larvae by hand.',
-      'Keep the bed free of plant debris.',
+      'Coloca collares de cartón alrededor del tallo de las plántulas.',
+      'Revisa el suelo al anochecer y retira las larvas a mano.',
+      'Mantén la cama libre de restos de plantas.',
     ],
   },
   {
@@ -92,9 +92,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['lettuce', 'cabbage', 'strawberry', 'spinach', 'chard'],
     severity: 'medium',
     actions: [
-      'Set beer traps or hand-pick at night.',
-      'Use crushed eggshells or copper tape barriers.',
-      'Reduce moisture and hiding spots near the bed.',
+      'Coloca trampas de cerveza o recógelos a mano por la noche.',
+      'Usa cáscara de huevo triturada o barreras de cinta de cobre.',
+      'Reduce la humedad y los escondrijos cerca de la cama.',
     ],
   },
   {
@@ -104,9 +104,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: null,
     severity: 'high',
     actions: [
-      'Stop watering until the top 2-3 cm of soil dries.',
-      'Check that the bed drains well.',
-      'Remove plants with mushy stems — they will not recover.',
+      'Deja de regar hasta que los 2-3 cm superiores del suelo estén secos.',
+      'Comprueba que la cama drena bien.',
+      'Retira las plantas con tallos mushy: no se recuperarán.',
     ],
   },
   {
@@ -116,9 +116,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['corn', 'tomato', 'lettuce', 'cabbage'],
     severity: 'low',
     actions: [
-      'Feed with a balanced organic fertilizer.',
-      'Add compost around the plant base.',
-      'Plant a nitrogen-fixing companion like beans next season.',
+      'Abona con un fertilizante orgánico equilibrado.',
+      'Añade compost alrededor de la base de la planta.',
+      'Planta una companera fijadora de nitrógeno, como los frijoles, la próxima temporada.',
     ],
   },
   {
@@ -128,9 +128,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'pepper'],
     severity: 'medium',
     actions: [
-      'Inspect plants at dawn for large green caterpillars and remove them.',
-      'Plant dill or basil nearby to attract parasitic wasps.',
-      'Apply Bt (Bacillus thuringiensis) if infestation is heavy.',
+      'Inspecciona las plantas al amanecer y retira los gusanos verdes grandes.',
+      'Planta eneldo o albahaca cerca para atraer avispas parasitoides.',
+      'Aplica Bt (Bacillus thuringiensis) si la infestación es fuerte.',
     ],
   },
   {
@@ -140,9 +140,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['tomato', 'pepper', 'cucumber', 'bean'],
     severity: 'high',
     actions: [
-      'Remove and destroy infected plants.',
-      'Control aphids, which spread the virus.',
-      'Wash hands and tools after handling infected plants.',
+      'Elimina y destruye las plantas infectadas.',
+      'Controla los pulgones, que propagan el virus.',
+      'Lávate las manos y las herramientas tras manipular plantas infectadas.',
     ],
   },
   {
@@ -152,9 +152,9 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['lettuce', 'spinach', 'cucumber', 'basil', 'cabbage'],
     severity: 'medium',
     actions: [
-      'Improve air circulation between plants.',
-      'Water in the morning so foliage dries by evening.',
-      'Apply copper fungicide on leaf undersides.',
+      'Mejora la circulación de aire entre las plantas.',
+      'Riega por la mañana para que el follaje se seque antes del anochecer.',
+      'Aplica fungicida de cobre en el envés de las hojas.',
     ],
   },
   {
@@ -164,13 +164,43 @@ export const PROBLEMAS: readonly Problema[] = [
     cropIds: ['chard', 'spinach', 'lettuce', 'tomato'],
     severity: 'low',
     actions: [
-      'Remove and dispose of leaves with visible tunnels.',
-      'Use row covers early in the season.',
-      'Plant marigold or nasturtium nearby as a trap crop.',
+      'Retira y desecha las hojas con túneles visibles.',
+      'Usa cubiertas de fila al inicio de la temporada.',
+      'Planta caléndula o capuchina cerca como cultivo cebo.',
     ],
   },
 ] as const;
 
 export function buscarProblema(id: string): Problema | undefined {
   return PROBLEMAS.find((problema) => problema.id === id);
+}
+
+/**
+ * Nombres en español para la UI. Los tools WebMCP siguen exponiendo
+ * `name` en inglés: es el contrato con el modelo.
+ */
+export const NOMBRES_PROBLEMA_ES: Record<string, string> = {
+  early_blight: 'Mildiu temprano',
+  late_blight: 'Mildiu tardío',
+  powdery_mildew: 'Oídio',
+  blossom_end_rot: 'Pudrición del extremo floral',
+  aphids: 'Pulgones',
+  whitefly: 'Mosca blanca',
+  cutworm: 'Gusano cortador',
+  slugs: 'Caracoles y babosas',
+  overwatering: 'Exceso de riego / pudrición de raíces',
+  nitrogen_deficiency: 'Deficiencia de nitrógeno',
+  tomato_hornworm: 'Gusano cornudo del tomate',
+  mosaic_virus: 'Virus del mosaico',
+  downy_mildew: 'Mildiu velloso',
+  leaf_miner: 'Minadora de la hoja',
+};
+
+export function nombreProblemaEs(problema: {
+  id?: string;
+  issueId?: string;
+  name: string;
+}): string {
+  const clave = problema.id ?? problema.issueId;
+  return (clave ? NOMBRES_PROBLEMA_ES[clave] : undefined) ?? problema.name;
 }

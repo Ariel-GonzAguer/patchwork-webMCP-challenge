@@ -1,4 +1,4 @@
-import { buscarCultivo, CULTIVOS } from '../datos/cultivos';
+import { buscarCultivo, nombreCultivoEs, CULTIVOS } from '../datos/cultivos';
 import { PROBLEMAS } from '../datos/problemas';
 import type {
   Colocacion,
@@ -14,6 +14,12 @@ import type {
 
 /** Tamaño en centímetros de una celda del grid del huerto. */
 const CM_POR_CELDA = 30;
+
+const ETIQUETAS_SOL: Record<Cultivo['sunNeed'], string> = {
+  full: 'pleno',
+  partial: 'parcial',
+  shade: 'de sombra',
+};
 
 export function horasASol(sunHours: number): Cultivo['sunNeed'] {
   if (sunHours >= 6) return 'full';
@@ -66,7 +72,7 @@ export class MotorReglas {
     if (!cultivo) {
       warnings.push({
         type: 'unknown_crop',
-        message: `Unknown crop id "${nueva.crop_id}". Use list_crops to see valid ids.`,
+        message: `Cultivo desconocido "${nueva.crop_id}". Usa list_crops para ver los ids válidos.`,
         cropId: nueva.crop_id,
         severity: 'warning',
       });
@@ -81,7 +87,7 @@ export class MotorReglas {
     ) {
       warnings.push({
         type: 'bounds',
-        message: `${cultivo.name} at (${nueva.x}, ${nueva.y}) is outside the bed (grid ${anchoGrid}x${altoGrid}).`,
+        message: `${nombreCultivoEs(cultivo)} en (${nueva.x}, ${nueva.y}) queda fuera de la cama (grid ${anchoGrid}x${altoGrid}).`,
         cropId: cultivo.id,
         severity: 'warning',
       });
@@ -94,7 +100,7 @@ export class MotorReglas {
     if (duplicado) {
       warnings.push({
         type: 'duplicate',
-        message: `Cell (${nueva.x}, ${nueva.y}) is already occupied.`,
+        message: `La celda (${nueva.x}, ${nueva.y}) ya está ocupada.`,
         cropId: cultivo.id,
         severity: 'warning',
       });
@@ -103,7 +109,7 @@ export class MotorReglas {
     if (!cumpleSol(cultivo, sunHours)) {
       warnings.push({
         type: 'sun',
-        message: `${cultivo.name} needs ${cultivo.sunNeed} sun but the garden gets ${sunHours}h.`,
+        message: `${nombreCultivoEs(cultivo)} necesita sol ${ETIQUETAS_SOL[cultivo.sunNeed]} pero el huerto recibe ${sunHours}h.`,
         cropId: cultivo.id,
         severity: 'warning',
       });
@@ -123,7 +129,7 @@ export class MotorReglas {
       if (distanciaReal < distanciaMinimaCeldas) {
         warnings.push({
           type: 'spacing',
-          message: `${cultivo.name} is too close to ${vecino.name} (needs ~${Math.ceil(distanciaMinimaCeldas)} cells apart).`,
+          message: `${nombreCultivoEs(cultivo)} está demasiado cerca de ${nombreCultivoEs(vecino)} (necesita ~${Math.ceil(distanciaMinimaCeldas)} celdas de distancia).`,
           cropId: cultivo.id,
           severity: 'info',
         });
@@ -135,7 +141,7 @@ export class MotorReglas {
       ) {
         warnings.push({
           type: 'antagonist',
-          message: `${cultivo.name} and ${vecino.name} are poor companions.`,
+          message: `${nombreCultivoEs(cultivo)} y ${nombreCultivoEs(vecino)} son malas compañeras.`,
           cropId: cultivo.id,
           severity: 'warning',
         });

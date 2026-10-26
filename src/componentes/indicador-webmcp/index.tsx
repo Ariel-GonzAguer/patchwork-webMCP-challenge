@@ -9,7 +9,7 @@ export default function IndicadorWebmcp() {
       role="status"
       aria-label={activo ? 'WebMCP activo' : 'WebMCP no detectado'}
     >
-      {activo ? 'WebMCP ready' : 'WebMCP not detected'}
+      {activo ? 'WebMCP listo' : 'WebMCP no detectado'}
     </span>
   );
 }

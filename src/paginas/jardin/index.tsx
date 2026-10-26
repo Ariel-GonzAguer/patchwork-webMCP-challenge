@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useJardinStore } from '../../store/jardin';
-import { CULTIVOS } from '../../datos/cultivos';
+import { CULTIVOS, buscarCultivo, nombreCultivoEs } from '../../datos/cultivos';
 import { MotorReglas } from '../../clases/MotorReglas';
 import { ANCHO_GRID, ALTO_GRID, NUMERO_CAMAS } from '../../tipos/jardin';
 import Marco from '../../componentes/marco';
@@ -20,6 +20,11 @@ function Jardin() {
   const [cropSeleccionado, setCropSeleccionado] = useState<string>('tomato');
   const [mensaje, setMensaje] = useState<string | null>(null);
 
+  function nombreSeleccionado(): string {
+    const cultivo = buscarCultivo(cropSeleccionado);
+    return cultivo ? nombreCultivoEs(cultivo) : cropSeleccionado;
+  }
+
   function manejarClicCelda(cama: number, x: number, y: number) {
     const yaOcupada = beds[cama]?.some((c) => c.x === x && c.y === y);
 
@@ -33,7 +38,7 @@ function Jardin() {
           'human',
           null,
           0,
-          `Removed ${existente.crop_id} from bed ${cama + 1} (${x}, ${y})`,
+          `Se retiró ${existente.crop_id} de la cama ${cama + 1} (${x}, ${y})`,
         );
       }
       return;
@@ -54,7 +59,7 @@ function Jardin() {
       'human',
       null,
       warnings.length,
-      `Placed ${cropSeleccionado} in bed ${cama + 1} (${x}, ${y})`,
+      `Se plantó ${cropSeleccionado} en la cama ${cama + 1} (${x}, ${y})`,
     );
 
     if (warnings.length > 0) {
@@ -66,18 +71,18 @@ function Jardin() {
 
   return (
     <Marco>
-      <h1>Garden</h1>
+      <h1>Huerto</h1>
       <div className="jardin-layout">
         <div className="jardin-principal">
           <div className="config-jardin tarjeta">
-            <label htmlFor="nombre-huerto">Garden name:</label>
+            <label htmlFor="nombre-huerto">Nombre del huerto:</label>
             <input
               id="nombre-huerto"
               type="text"
               value={gardenName}
               onChange={(evento) => setGardenName(evento.target.value)}
             />
-            <label htmlFor="horas-sol">Sun hours / day:</label>
+            <label htmlFor="horas-sol">Horas de sol / día:</label>
             <select
               id="horas-sol"
               value={sunHours}
@@ -92,7 +97,7 @@ function Jardin() {
           </div>
 
           <div className="selector-cultivo tarjeta">
-            <label htmlFor="cultivo">Plant:</label>
+            <label htmlFor="cultivo">Cultivo:</label>
             <select
               id="cultivo"
               value={cropSeleccionado}
@@ -100,12 +105,12 @@ function Jardin() {
             >
               {CULTIVOS.map((cultivo) => (
                 <option key={cultivo.id} value={cultivo.id}>
-                  {cultivo.emoji} {cultivo.name}
+                  {cultivo.emoji} {nombreCultivoEs(cultivo)}
                 </option>
               ))}
             </select>
             <span className="pista-selector">
-              Click a cell to plant, click again to remove
+              Haz clic en una celda para plantar, otra vez para retirar
             </span>
           </div>
 
@@ -120,13 +125,13 @@ function Jardin() {
               <section
                 key={cama}
                 className="cama tarjeta"
-                aria-label={`Bed ${cama + 1}`}
+                aria-label={`Cama ${cama + 1}`}
               >
-                <h2 className="titulo-cama">Bed {cama + 1}</h2>
+                <h2 className="titulo-cama">Cama {cama + 1}</h2>
                 <div
                   className="grid"
                   role="grid"
-                  aria-label={`Bed ${cama + 1} grid`}
+                  aria-label={`Cuadrícula de la cama ${cama + 1}`}
                 >
                   {Array.from({ length: ALTO_GRID }, (_, y) => (
                     <div key={y} className="fila-grid" role="row">
@@ -135,8 +140,11 @@ function Jardin() {
                           (c) => c.x === x && c.y === y,
                         );
                         const cultivo = ocupante
-                          ? CULTIVOS.find((c) => c.id === ocupante.crop_id)
+                          ? buscarCultivo(ocupante.crop_id)
                           : undefined;
+                        const nombreOcupante = cultivo
+                          ? nombreCultivoEs(cultivo)
+                          : (ocupante?.crop_id ?? '');
                         return (
                           <button
                             key={x}
@@ -148,13 +156,13 @@ function Jardin() {
                             onClick={() => manejarClicCelda(cama, x, y)}
                             aria-label={
                               ocupante
-                                ? `${cultivo?.name ?? ocupante.crop_id} at column ${x + 1}, row ${y + 1}. Click to remove.`
-                                : `Empty cell at column ${x + 1}, row ${y + 1}. Click to plant ${cropSeleccionado}.`
+                                ? `${nombreOcupante} en columna ${x + 1}, fila ${y + 1}. Haz clic para retirar.`
+                                : `Celda vacía en columna ${x + 1}, fila ${y + 1}. Haz clic para plantar ${nombreSeleccionado()}.`
                             }
                             title={
                               ocupante
-                                ? `Remove ${cultivo?.name ?? ocupante.crop_id}`
-                                : `Plant ${cropSeleccionado}`
+                                ? `Retirar ${nombreOcupante}`
+                                : `Plantar ${nombreSeleccionado()}`
                             }
                           >
                             {cultivo ? cultivo.emoji : ''}

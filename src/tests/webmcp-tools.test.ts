@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/require-await --
+/* oxlint-disable typescript/require-await --
    El fake de `document.modelContext` expone `registerTool` y `getTools` como
    `async` para coincidir con la firma real del contrato de WebMCP. */
 

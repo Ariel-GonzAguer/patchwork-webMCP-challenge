@@ -64,16 +64,16 @@
 
 **Verificación**: Plantar tomate junto a patata genera un aviso de tipo `antagonist`.
 
-## 6. ESLint falla con errores de comprobación de tipos
+## 6. Oxlint falla con errores de comprobación de tipos
 
-**Síntoma**: `pnpm run lint` falla con errores de `typescript-eslint`.
+**Síntoma**: `pnpm run lint` falla con errores de Oxlint.
 
-**Causa**: El proyecto usa `recommendedTypeChecked` y `stylisticTypeChecked` de typescript-eslint, que requieren información de tipos. Si `tsconfig.json` no está configurado correctamente, ESLint no puede analizar los tipos.
+**Causa**: El proyecto usa `options.typeAware` con `oxlint-tsgolint`, que requiere información de tipos. Si `tsconfig.json` no está configurado correctamente, Oxlint no puede analizar los tipos.
 
 **Solución**:
 1. Comprueba que `tsconfig.json` incluya el archivo problemático en `include`
 2. Ejecuta `pnpm run lint:fix` para corregir automáticamente lo que sea posible
-3. Comprueba que `parserOptions.projectService` esté configurado en `eslint.config.js`
+3. Comprueba que `options.typeAware` esté activado en `.oxlintrc.json` y que `oxlint-tsgolint` esté instalado
 
 **Verificación**: `pnpm run lint` finaliza sin errores.
 

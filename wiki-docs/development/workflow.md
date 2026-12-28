@@ -27,10 +27,10 @@ El servidor de desarrollo de Vite se inicia en `http://localhost:5173` (o en el 
 | `pnpm run build` | Verificación de tipos + build de producción | Comprobar que compila |
 | `pnpm run preview` | Sirve el build de producción en local | Probar el build local |
 | `pnpm test` | Ejecuta los 135 tests | Verificar los cambios |
-| `pnpm run lint` | Ejecuta ESLint | Verificar la calidad |
-| `pnpm run lint:fix` | ESLint con corrección automática | Corregir avisos |
-| `pnpm run format:check` | Comprueba el formateo con Prettier | Antes del commit |
-| `pnpm run format:fix` | Formatea con Prettier | Corregir el formateo |
+| `pnpm run lint` | Ejecuta Oxlint | Verificar la calidad |
+| `pnpm run lint:fix` | Oxlint con corrección automática | Corregir avisos |
+| `pnpm run format:check` | Comprueba el formateo con Oxfmt | Antes del commit |
+| `pnpm run format:fix` | Formatea con Oxfmt | Corregir el formateo |
 | `pnpm run deploy:netlify` | Pipeline completo + despliegue | Desplegar en producción |
 
 ## Flujo típico

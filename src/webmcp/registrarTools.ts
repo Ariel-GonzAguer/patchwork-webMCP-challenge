@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/require-await --
+/* oxlint-disable typescript/require-await --
    La API de WebMCP exige que los handlers `execute` sean `async` aunque el
    motor de reglas sea síncrono. El contrato externo (browser/agent) asume
    `Promise<unknown>` como tipo de retorno. */

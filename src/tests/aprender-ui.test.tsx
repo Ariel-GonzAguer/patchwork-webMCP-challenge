@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/require-await --
+/* oxlint-disable typescript/require-await --
    El fake de `document.modelContext` simula las promises del contrato WebMCP. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';

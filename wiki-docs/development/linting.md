@@ -1,42 +1,38 @@
 # Linting y calidad de código
 
-PatchWork usa ESLint con typescript-eslint para el linting y Prettier para el formateo. Ambas herramientas están configuradas para mantener un código coherente y con tipos estrictos.
+PatchWork usa Oxlint para el linting y Oxfmt para el formateo. Ambas herramientas están configuradas para mantener un código coherente y con tipos estrictos.
 
-## ESLint
+## Oxlint
 
-**Archivo**: `eslint.config.js` (formato de configuración flat)
+**Archivo**: `.oxlintrc.json`
+**Versión**: 1.100.0
 
 ### Configuración base
 
-| Configuración | Origen | Propósito |
+| Configuración | Valor | Propósito |
 |--------|--------|---------|
-| `js.configs.recommended` | `@eslint/js` | Reglas recomendadas de JavaScript |
-| `tseslint.configs.recommendedTypeChecked` | `typescript-eslint` | Reglas recomendadas con verificación de tipos |
-| `tseslint.configs.stylisticTypeChecked` | `typescript-eslint` | Reglas de estilo con verificación de tipos |
-
-### Plugins
-
-| Plugin | Versión | Propósito |
-|--------|---------|---------|
-| `eslint-plugin-react-hooks` | 7.1.1 | Reglas de hooks de React (exhaustive-deps, rules-of-hooks) |
-| `eslint-plugin-react-refresh` | 0.5.5 | Verifica que los componentes sean compatibles con la recarga en caliente |
+| `plugins` | `typescript`, `unicorn`, `oxc`, `react` | Plugins integrados habilitados |
+| `categories.correctness` | `error` | Reglas de corrección como errores |
+| `env` | `browser`, `es2022` | Globales del navegador y ECMAScript 2022 |
+| `options.typeAware` | `true` | Reglas que requieren información de tipos (usa `oxlint-tsgolint`) |
+| `options.reportUnusedDisableDirectives` | `warn` | Avisa de directivas de desactivación sin uso |
 
 ### Reglas personalizadas
 
-```js
-// For src/**/*.{ts,tsx} files
-{
-  ...reactHooks.configs.recommended.rules,
-  'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-}
-```
+| Regla | Severidad | Propósito |
+|-------|-----------|-----------|
+| `react/react-in-jsx-scope` | `off` | El runtime automático de JSX no necesita `React` en ámbito |
+| `react/rules-of-hooks` | `error` | Reglas de hooks de React |
+| `react/exhaustive-deps` | `warn` | Dependencias de hooks |
+| `react/only-export-components` | `warn` (con `allowConstantExport: true`) | Compatibilidad con recarga en caliente |
+| `typescript/require-await` | `error` | Funciones `async` sin `await` |
 
 ### Globales
 
 | Ámbito | Globales |
 |-------|---------|
 | `src/**/*.{ts,tsx}` | `browser`, `es2022` |
-| `src/tests/**/*.{ts,tsx}` | `browser`, `node` |
+| `src/tests/**/*.{ts,tsx}` | `browser`, `es2022`, `node` |
 
 ### Archivos ignorados
 
@@ -51,25 +47,37 @@ PatchWork usa ESLint con typescript-eslint para el linting y Prettier para el fo
 
 ### Verificación de tipos
 
-ESLint usa `parserOptions.projectService` para acceder a la información de tipos de TypeScript. Esto habilita reglas como:
-- `@typescript-eslint/no-unsafe-assignment`
-- `@typescript-eslint/no-unsafe-member-access`
-- `@typescript-eslint/no-floating-promises`
+Oxlint usa `oxlint-tsgolint` (7.1.2000) cuando `options.typeAware` está activado en `.oxlintrc.json`. Esto habilita las reglas que requieren información de tipos de TypeScript, como `no-floating-promises` o `await-thenable`.
 
-## Prettier
+## Oxfmt
 
-**Versión**: 3.9.6
+**Archivo**: `.oxfmtrc.json`
+**Versión**: 0.85.0
 
-Prettier se usa para un formateo consistente. No tiene un archivo de configuración explícito: usa los valores predeterminados.
+Oxfmt se usa para un formateo consistente. La configuración mantiene el estilo del proyecto:
+
+| Opción | Valor |
+|--------|-------|
+| `semi` | `true` |
+| `singleQuote` | `true` |
+| `trailingComma` | `all` |
+| `printWidth` | `80` |
+| `tabWidth` | `2` |
+| `useTabs` | `false` |
+| `arrowParens` | `always` |
+| `endOfLine` | `lf` |
+| `bracketSpacing` | `true` |
+
+`ignorePatterns` excluye `node_modules`, `dist`, `coverage`, `.netlify`, `pnpm-lock.yaml`, `package-lock.json` y `*.md`.
 
 ## Comandos
 
 | Comando | Descripción |
 |---------|-------------|
-| `pnpm run lint` | Ejecuta ESLint en todo el proyecto |
-| `pnpm run lint:fix` | Ejecuta ESLint con corrección automática |
-| `pnpm run format:check` | Verifica que los archivos estén formateados con Prettier |
-| `pnpm run format:fix` | Formatea todos los archivos con Prettier |
+| `pnpm run lint` | Ejecuta Oxlint en todo el proyecto |
+| `pnpm run lint:fix` | Ejecuta Oxlint con corrección automática |
+| `pnpm run format:check` | Verifica que los archivos estén formateados con Oxfmt |
+| `pnpm run format:fix` | Formatea todos los archivos con Oxfmt |
 
 ## Integración con el despliegue
 
@@ -85,4 +93,4 @@ Orden: audit → lint → format → test → deploy.
 
 - [Pruebas](./testing.md)
 - [Flujo de desarrollo](./workflow.md)
-- Archivo fuente: `eslint.config.js`
+- Archivos fuente: `.oxlintrc.json`, `.oxfmtrc.json`

@@ -74,7 +74,7 @@ pnpm run build   # typecheck + build
 | Documento | Contenido |
 |-----------|-----------|
 | [Pruebas](./development/testing.md) | 135 tests en 9 archivos, stack, comandos |
-| [Linting](./development/linting.md) | ESLint + Prettier, configuración |
+| [Linting](./development/linting.md) | Oxlint + Oxfmt, configuración |
 | [Flujo de trabajo](./development/workflow.md) | Configuración, comandos, convenciones |
 
 ### Otros

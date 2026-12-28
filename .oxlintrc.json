@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "coverage/**",
+    ".netlify/**",
+    "scripts/**",
+    "docs/**",
+    "*.config.js",
+    "*.config.ts"
+  ],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "warn"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "typescript/require-await": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/tests/**/*.{ts,tsx}"],
+      "env": {
+        "browser": true,
+        "es2022": true,
+        "node": true
+      }
+    }
+  ]
+}

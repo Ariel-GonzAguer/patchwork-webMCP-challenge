@@ -23,13 +23,9 @@ PatchWork usa un conjunto mínimo de dependencias. No hay carpeta `src/utils/` n
 | `@testing-library/react` | 16.3.3 | Pruebas de componentes |
 | `@testing-library/jest-dom` | 7.0.1 | Matchers de DOM |
 | `@testing-library/user-event` | 14.6.6 | Simulación de interacciones |
-| `eslint` | 10.9.1 | Análisis de código (linting) |
-| `typescript-eslint` | 8.68.0 | Reglas de ESLint para TypeScript |
-| `eslint-plugin-react-hooks` | 7.1.1 | Reglas de hooks |
-| `eslint-plugin-react-refresh` | 0.5.5 | Seguridad del HMR |
-| `@eslint/js` | 10.0.1 | Configuración base de ESLint |
-| `globals` | 17.11.0 | Globales para ESLint |
-| `prettier` | 3.9.6 | Formateo de código |
+| `oxlint` | 1.100.0 | Análisis de código (linting) |
+| `oxlint-tsgolint` | 7.1.2000 | Soporte de reglas con tipos para Oxlint |
+| `oxfmt` | 0.85.0 | Formateo de código |
 | `@types/node` | 26.4.0 | Tipos de Node.js |
 | `@types/react` | 19.2.18 | Tipos de React |
 | `@types/react-dom` | 19.2.5 | Tipos de React DOM |

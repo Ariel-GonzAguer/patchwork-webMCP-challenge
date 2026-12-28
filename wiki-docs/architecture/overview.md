@@ -12,8 +12,8 @@ PatchWork es una SPA compartida de jardinería urbana donde colaboran las person
 | Estado | Zustand | 5.0.15 | Store global con persistencia en localStorage |
 | Enrutamiento | @arielgonzaguer/michi-router | 3.3.2 | Enrutamiento SPA ligero |
 | Pruebas | Vitest + Testing Library | 4.1.11 / 16.3.3 | 135 tests: motor, store, UI, WebMCP |
-| Linting | ESLint + typescript-eslint | 10.9.1 / 8.68.0 | Reglas estrictas con verificación de tipos |
-| Formato | Prettier | 3.9.6 | Formato consistente |
+| Linting | Oxlint | 1.100.0 | Reglas con verificación de tipos (`oxlint-tsgolint`) |
+| Formato | Oxfmt | 0.85.0 | Formato consistente |
 | Despliegue | Netlify | — | SPA estática con redirección a index.html |
 
 ## Diagrama de capas

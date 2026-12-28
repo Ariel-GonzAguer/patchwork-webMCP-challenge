@@ -63,10 +63,12 @@ interface WebmcpModelContext extends EventTarget {
   ontoolchange: ((this: WebmcpModelContext, ev: Event) => unknown) | null;
   /** Se dispara al empezar la ejecución de un tool (spec §4.3.1). */
   ontoolactivated:
-    ((this: WebmcpModelContext, ev: WebmcpToolEvent) => unknown) | null;
+    | ((this: WebmcpModelContext, ev: WebmcpToolEvent) => unknown)
+    | null;
   /** Se dispara cuando se cancela una ejecución (spec §4.3.2). */
   ontoolcancel:
-    ((this: WebmcpModelContext, ev: WebmcpToolEvent) => unknown) | null;
+    | ((this: WebmcpModelContext, ev: WebmcpToolEvent) => unknown)
+    | null;
 }
 
 interface Document {

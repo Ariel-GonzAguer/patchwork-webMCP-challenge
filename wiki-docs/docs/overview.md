@@ -61,8 +61,8 @@ El proyecto usa la configuración más estricta de TypeScript:
 | Servidor de desarrollo | `pnpm run dev` | Desarrollo local con HMR |
 | Build | `pnpm run build` | Comprobación de tipos + producción |
 | Pruebas | `pnpm test` | Suite de 135 tests |
-| Lint | `pnpm run lint` | ESLint con comprobación de tipos |
-| Formato | `pnpm run format:check` | Verificar el formateo de Prettier |
+| Lint | `pnpm run lint` | Oxlint con comprobación de tipos |
+| Formato | `pnpm run format:check` | Verificar el formateo de Oxfmt |
 | Despliegue | `pnpm run deploy:netlify` | Pipeline completo + despliegue |
 
 ## Referencias

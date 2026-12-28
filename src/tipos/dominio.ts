@@ -33,7 +33,12 @@ export interface Colocacion {
 }
 
 export type TipoWarning =
-  'bounds' | 'unknown_crop' | 'duplicate' | 'sun' | 'spacing' | 'antagonist';
+  | 'bounds'
+  | 'unknown_crop'
+  | 'duplicate'
+  | 'sun'
+  | 'spacing'
+  | 'antagonist';
 
 export interface Warning {
   type: TipoWarning;

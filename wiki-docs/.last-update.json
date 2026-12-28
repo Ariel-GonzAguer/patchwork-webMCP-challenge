@@ -1,7 +1,9 @@
 {
-  "updatedAt": "2026-08-31T00:00:00.000Z",
-  "command": "translate-to-english",
-  "gitHead": "1a2a6f8",
-  "filesTranslated": 16,
+  "updatedAt": "2026-12-28T13:55:00.000Z",
+  "command": "update-documentation",
+  "scope": "focused",
+  "gitHead": "a5e0de9",
+  "filesUpdated": 7,
+  "filesCreated": 0,
   "directoriesCreated": 0
 }
